@@ -248,13 +248,16 @@ pause
 
 ## 3. rclone (optional)
 
-rclone is mainly a sync tool, but it can also serve a folder over WebDAV, SFTP or HTTP.
+rclone is mainly a sync tool, but it can also serve a folder over FTP, WebDAV, SFTP or HTTP.
 
 Download: https://rclone.org/downloads/ (extract `rclone.exe` to e.g. `C:\Tools\`)
 
 ### Quick start
 
 ```powershell
+# FTP (read/write, works from the Windows Explorer address bar)
+rclone serve ftp "D:\Share" --addr :2121 --user admin --pass yourpass
+
 # WebDAV (read/write, add --read-only to block writes)
 rclone serve webdav "D:\Share" --addr :8080 --user admin --pass yourpass
 
@@ -267,15 +270,44 @@ rclone serve http "D:\Share" --addr :8080 --user admin --pass yourpass
 
 | Mode | Upload | Best for |
 |------|--------|----------|
-| `http` | No | Simple browser download |
+| `ftp` | Yes | Windows Explorer (`ftp://ip:port`), phone file managers like ES Explorer |
 | `webdav` | Yes | Mounting as a drive, WebDAV apps |
-| `sftp` | Yes | WinSCP, FileZilla, Android file managers |
+| `sftp` | Yes | WinSCP, FileZilla, Android file managers (encrypted) |
+| `http` | No | Simple browser download |
 
-rclone has no browser upload page. For uploads from a phone, use a WebDAV or SFTP app.
+rclone has no browser upload page. For uploads from a phone, use an FTP, WebDAV or SFTP app.
 
-### Easy start/stop (`rclone-share.bat`)
+### Connect to the FTP server
 
-1. Edit the settings at the top of the file:
+After starting it, open this on another device on the same WiFi:
+
+```
+ftp://192.168.0.106:2121
+```
+
+- **Windows PC / laptop:** paste the address into the File Explorer address bar and log in.
+- **Phone (ES Explorer):** add an FTP connection with the PC's IP, port `2121`, and your username and password.
+
+FTP sends passwords unencrypted, so use it on a trusted home WiFi only. For an encrypted option, use SFTP.
+
+### Easy start with `.bat` files
+
+**FTP: `rclone-ftp-simple.bat`**
+
+Edit the settings at the top of the file:
+
+```bat
+set "FOLDER=D:\Share"
+set "PORT=2121"
+set "USER=admin"
+set "PASS=yourpass"
+```
+
+Double-click it. It prints the `ftp://` links to open on your other devices and starts the server. Press `Ctrl+C` or close the window to stop.
+
+**WebDAV / SFTP / HTTP: `rclone-share.bat`**
+
+Edit the settings at the top of the file:
 
 ```bat
 set "RCLONE_EXE=C:\Tools\rclone.exe"
@@ -286,16 +318,16 @@ set "SHARE_USER=admin"
 set "SHARE_PASS=changeme"
 ```
 
-2. Double-click the file and choose **Start**, **Stop** or **Show address**.
+Double-click the file and choose **Start**, **Stop** or **Show address**.
 
 Notes:
 
-- `MODE` can be `webdav`, `sftp` or `http`.
+- In `rclone-share.bat`, `MODE` can be `webdav`, `sftp` or `http`.
 - **Stop** closes all running `rclone.exe` processes, so don't use it while another rclone job is running.
 - Do not use `%`, `!`, `&`, `^`, quotes or spaces in the password.
+- On the first run, Windows Firewall will ask for permission. Allow `rclone.exe` on **Private networks**. FTP also uses extra data ports, so allow the program, not just one port.
+- If you get `bind: An attempt was made to access a socket in a way forbidden by its access permissions`, Windows has reserved that port. Pick another port (e.g. `8021`). To see the reserved ranges, run `netsh interface ipv4 show excludedportrange protocol=tcp`.
 - Mapping WebDAV as a Windows drive over plain HTTP is blocked by default. Use Tailscale or HTTPS, or use a WebDAV app instead.
-
-
 
 ---
 
@@ -303,16 +335,17 @@ Notes:
 
 | | Dufs | Miniserve | rclone |
 |---|---|---|---|
-| Upload | Yes | Yes | Yes (WebDAV / SFTP only) |
+| Upload | Yes | Yes | Yes (FTP / WebDAV / SFTP only) |
 | Browser upload page | Yes | Yes | No |
-| Delete / rename / move | Yes | No | Yes (WebDAV / SFTP clients) |
+| Delete / rename / move | Yes | No | Yes (FTP / WebDAV / SFTP clients) |
 | Per-folder permissions | Yes | No | No (only `--read-only`) |
+| FTP | No | No | Yes |
 | WebDAV | Yes | No | Yes |
 | SFTP | No | No | Yes |
 | Multiple users | Yes | Basic | Basic (or htpasswd file) |
 | QR code | No | Yes | No |
 | Size | Small | Small | Large (~50 MB) |
-| Best for | Long-running personal share | Quick one-off transfers | SFTP, or serving cloud storage |
+| Best for | Long-running personal share | Quick one-off transfers | FTP / SFTP, or serving cloud storage |
 
 ---
 
