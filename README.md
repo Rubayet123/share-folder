@@ -33,7 +33,7 @@ Download it from https://rclone.org/downloads/ (Windows, 64-bit) and extract `rc
 Open **cmd** or **PowerShell** and run (change the folder and password):
 
 ```
-C:\Tools\rclone.exe serve ftp "D:\Share" --addr :2121 --user admin --pass yourpass
+C:\Tools\rclone.exe serve ftp "D:\Share" --addr :8021 --user admin --pass yourpass
 ```
 
 When Windows Firewall asks for permission, tick **Private networks** and click Allow. Leave this window open while sharing.
@@ -44,10 +44,10 @@ When Windows Firewall asks for permission, tick **Private networks** and click A
 2. On another PC or laptop, paste this into the File Explorer address bar:
 
    ```
-   ftp://192.168.1.5:2121
+   ftp://192.168.1.5:8021
    ```
 
-3. On your phone, open a file manager that supports FTP (for example ES Explorer), add an FTP connection with that IP, port `2121`, and your username and password.
+3. On your phone, open a file manager that supports FTP (for example ES Explorer), add an FTP connection with that IP, port `8021`, and your username and password.
 
 To stop sharing, press `Ctrl+C` or close the window.
 
@@ -109,7 +109,7 @@ If `rclone` is not in your PATH, type the full path in commands (`C:\Tools\rclon
 
 ```powershell
 # FTP: read/write, works from the Windows Explorer address bar and phone file managers
-rclone serve ftp "D:\Share" --addr :2121 --user admin --pass yourpass
+rclone serve ftp "D:\Share" --addr :8021 --user admin --pass yourpass
 
 # WebDAV: read/write, good for mounting as a drive
 rclone serve webdav "D:\Share" --addr :8080 --user admin --pass yourpass
@@ -133,7 +133,7 @@ What the flags mean:
 | Flag | Meaning |
 |------|---------|
 | `"D:\Share"` | The folder to share |
-| `--addr :2121` | The port to listen on |
+| `--addr :8021` | The port to listen on |
 | `--user admin` | Username |
 | `--pass yourpass` | Password |
 | `--read-only` | (optional, for ftp/webdav/sftp) Block all writes |
@@ -145,7 +145,7 @@ rclone has no browser upload page. To upload from a phone, use an FTP, WebDAV or
 After starting it, open this on another device on the same WiFi:
 
 ```
-ftp://192.168.1.5:2121
+ftp://192.168.1.5:8021
 ```
 
 (Use your PC's IP from `ipconfig`.)
@@ -153,8 +153,8 @@ ftp://192.168.1.5:2121
 | Device | How to connect |
 |--------|----------------|
 | **Windows PC / laptop** | Paste the address into the File Explorer address bar, then log in. |
-| **Phone (ES Explorer)** | Network section -> add an FTP connection. Enter the PC's IP, port `2121`, username and password. |
-| **Other FTP apps** | Host = PC IP, port = `2121`, plus your username and password. |
+| **Phone (ES Explorer)** | Network section -> add an FTP connection. Enter the PC's IP, port `8021`, username and password. |
+| **Other FTP apps** | Host = PC IP, port = `8021`, plus your username and password. |
 
 FTP sends the password unencrypted, so use it on a trusted home WiFi only. For an encrypted option, use SFTP.
 
@@ -449,7 +449,7 @@ Ready-made scripts so you can double-click instead of typing commands.
 
 ```bat
 set "FOLDER=D:\Share"
-set "PORT=2121"
+set "PORT=8021"
 set "USER=admin"
 set "PASS=yourpass"
 ```
@@ -495,7 +495,7 @@ Double-click the `.bat` file and choose an option:
 
 - **Dufs** runs minimized in the background. Stop it from the menu, or from Task Manager (`dufs.exe`).
 - **Miniserve** opens in its own window with a QR code. Scan it with your phone camera to open the share.
-- The scripts use common ports (`8080`, `2121`). Run only one tool at a time on the same port, or give each a different `PORT`.
+- The scripts use common ports (`8080`, `8021`). Run only one tool at a time on the same port, or give each a different `PORT`.
 - On first start, Windows Firewall asks for permission. Allow **Private networks** only.
 - To start sharing when Windows boots, press `Win + R`, type `shell:startup`, and put a shortcut to the `.bat` file there.
 
@@ -544,7 +544,7 @@ To reach the share outside your home network without opening router ports:
 1. Install [Tailscale](https://tailscale.com/download) on the PC and on every device you want to use.
 2. Sign in with the same account on all of them.
 3. Find the PC's Tailscale IP (`tailscale ip -4`, usually `100.x.y.z`).
-4. Use that IP instead of the WiFi IP, for example `ftp://100.x.y.z:2121` or `http://100.x.y.z:8080`.
+4. Use that IP instead of the WiFi IP, for example `ftp://100.x.y.z:8021` or `http://100.x.y.z:8080`.
 
 Traffic is encrypted, and it works even behind CGNAT.
 
