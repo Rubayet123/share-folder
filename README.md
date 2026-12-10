@@ -245,17 +245,74 @@ pause
 
 ---
 
-## Dufs vs Miniserve
 
-| | Dufs | Miniserve |
-|---|---|---|
-| Upload | Yes | Yes |
-| Delete / rename / move | Yes | No |
-| Per-folder permissions | Yes | No |
-| WebDAV | Yes | No |
-| Multiple users | Yes | Basic |
-| QR code | No | Yes |
-| Best for | Long-running personal share | Quick one-off transfers |
+## 3. rclone (optional)
+
+rclone is mainly a sync tool, but it can also serve a folder over WebDAV, SFTP or HTTP.
+
+Download: https://rclone.org/downloads/ (extract `rclone.exe` to e.g. `C:\Tools\`)
+
+### Quick start
+
+```powershell
+# WebDAV (read/write, add --read-only to block writes)
+rclone serve webdav "D:\Share" --addr :8080 --user admin --pass yourpass
+
+# SFTP (read/write, encrypted)
+rclone serve sftp "D:\Share" --addr :2022 --user admin --pass yourpass
+
+# HTTP (download only, no upload)
+rclone serve http "D:\Share" --addr :8080 --user admin --pass yourpass
+```
+
+| Mode | Upload | Best for |
+|------|--------|----------|
+| `http` | No | Simple browser download |
+| `webdav` | Yes | Mounting as a drive, WebDAV apps |
+| `sftp` | Yes | WinSCP, FileZilla, Android file managers |
+
+rclone has no browser upload page. For uploads from a phone, use a WebDAV or SFTP app.
+
+### Easy start/stop (`rclone-share.bat`)
+
+1. Edit the settings at the top of the file:
+
+```bat
+set "RCLONE_EXE=C:\Tools\rclone.exe"
+set "SHARE_DIR=D:\Share"
+set "MODE=webdav"
+set "PORT=8080"
+set "SHARE_USER=admin"
+set "SHARE_PASS=changeme"
+```
+
+2. Double-click the file and choose **Start**, **Stop** or **Show address**.
+
+Notes:
+
+- `MODE` can be `webdav`, `sftp` or `http`.
+- **Stop** closes all running `rclone.exe` processes, so don't use it while another rclone job is running.
+- Do not use `%`, `!`, `&`, `^`, quotes or spaces in the password.
+- Mapping WebDAV as a Windows drive over plain HTTP is blocked by default. Use Tailscale or HTTPS, or use a WebDAV app instead.
+
+
+
+---
+
+## Dufs vs Miniserve vs rclone
+
+| | Dufs | Miniserve | rclone |
+|---|---|---|---|
+| Upload | Yes | Yes | Yes (WebDAV / SFTP only) |
+| Browser upload page | Yes | Yes | No |
+| Delete / rename / move | Yes | No | Yes (WebDAV / SFTP clients) |
+| Per-folder permissions | Yes | No | No (only `--read-only`) |
+| WebDAV | Yes | No | Yes |
+| SFTP | No | No | Yes |
+| Multiple users | Yes | Basic | Basic (or htpasswd file) |
+| QR code | No | Yes | No |
+| Size | Small | Small | Large (~50 MB) |
+| Best for | Long-running personal share | Quick one-off transfers | SFTP, or serving cloud storage |
 
 ---
 
