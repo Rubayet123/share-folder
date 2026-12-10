@@ -279,3 +279,57 @@ Traffic is encrypted, and it works even behind CGNAT.
 - Allow the firewall prompt for **Private networks** only, not Public.
 - Use a strong password. Anyone on the same WiFi can reach the port.
 - Stop sharing by closing the terminal window or pressing `Ctrl+C`.
+
+
+---
+
+## Easy Start / Stop (Windows .bat files)
+
+Two ready-made menu scripts, one per tool. Double-click to start or stop sharing, with no typing commands.
+
+| File | Tool |
+|------|------|
+| `dufs-share.bat` | Dufs |
+| `miniserve-share.bat` | Miniserve |
+
+### Setup
+
+1. Put `dufs.exe` and/or `miniserve.exe` in a folder, e.g. `C:\Tools\`.
+2. Right-click the `.bat` file -> **Edit** (or open it in Notepad).
+3. Change the settings at the top of the file:
+
+```bat
+set "DUFS_EXE=C:\Tools\dufs.exe"      REM (miniserve-share.bat uses MINISERVE_EXE)
+set "SHARE_DIR=D:\Share"
+set "PORT=8080"
+set "SHARE_USER=admin"
+set "SHARE_PASS=changeme"
+```
+
+4. Save the file.
+
+> Change `SHARE_PASS` from the default. Do not use `%`, `!`, `&`, `^`, quotes or spaces in the password, because they break batch files.
+
+### Usage
+
+Double-click the `.bat` file and pick an option:
+
+```
+[1] Start
+[2] Stop
+[3] Show address to open on phone/laptop
+[4] Exit
+```
+
+- The menu shows whether the share is currently **RUNNING** or **stopped**.
+- **Start** launches the server and prints the addresses to open, e.g. `http://192.168.1.5:8080`.
+- **Stop** closes the server.
+- **Show address** prints the addresses again, for when you need them on your phone.
+
+### Notes
+
+- **Dufs** runs minimized in the background. Stop it from the menu, or from Task Manager (`dufs.exe`).
+- **Miniserve** opens in its own window with a QR code. Scan it with your phone camera to open the share.
+- Both scripts use port `8080` by default, so run only one at a time, or give one a different `PORT`.
+- On first start, Windows Firewall will ask for permission. Allow **Private networks** only.
+- To start sharing when Windows boots, press `Win + R`, type `shell:startup`, and put a shortcut to the `.bat` file there.
